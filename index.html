@@ -1089,7 +1089,8 @@ function TokensRound({ spec, onResult }) {
   const check = () => {
     if (result || tokens.length === 0) return;
     const phrase = [spec.starter, ...tokens].filter(Boolean).join(" ");
-    setResult(phrase === spec.target ? "correct" : "wrong");
+    // spec.accept: other word orders that are also correct
+    setResult(phrase === spec.target || (spec.accept || []).includes(phrase) ? "correct" : "wrong");
   };
   const slotClass = result === "correct" ? "time-slot-correct" : result === "wrong" ? "time-slot-wrong" : "";
   return (

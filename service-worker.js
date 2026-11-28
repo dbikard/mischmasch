@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mischmasch-v51';
+const CACHE_NAME = 'mischmasch-v52';
 const ASSETS = [
   './',
   './index.html',

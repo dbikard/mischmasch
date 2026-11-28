@@ -22,14 +22,16 @@ const LEVELS = [
 ];
 
 // "Wie oft …?" → "Ich … <Adverb> …": the adverb comes right after the
-// conjugated verb. Activities reuse known vocabulary.
+// conjugated verb. Activities reuse known vocabulary. `movable`: the first
+// n tail words are a definite/possessive object that may also stand before
+// the adverb ("Ich räume mein Zimmer oft auf" is just as correct).
 const ACTIVITIES = [
   { q: "Wie oft gehst du ins Kino?",          verb: "gehe",       tail: ["ins", "Kino"],             frV: "vais",     frR: "au cinéma",            icon: "🎬" },
   { q: "Wie oft machst du Sport?",            verb: "mache",      tail: ["Sport"],                   frV: "fais",     frR: "du sport",             icon: "⚽" },
   { q: "Wie oft gehst du schwimmen?",         verb: "gehe",       tail: ["schwimmen"],               frV: "vais",     frR: "nager",                icon: "🏊" },
   { q: "Wie oft spielst du Videospiele?",     verb: "spiele",     tail: ["Videospiele"],             frV: "joue",     frR: "aux jeux vidéo",       icon: "🎮" },
   { q: "Wie oft siehst du Filme?",            verb: "sehe",       tail: ["Filme"],                   frV: "regarde",  frR: "des films",            icon: "🍿" },
-  { q: "Wie oft räumst du dein Zimmer auf?",  verb: "räume",      tail: ["mein", "Zimmer", "auf"],   frV: "range",    frR: "ma chambre",           icon: "🧹" },
+  { q: "Wie oft räumst du dein Zimmer auf?",  verb: "räume",      tail: ["mein", "Zimmer", "auf"],   movable: 2,   frV: "range",    frR: "ma chambre",           icon: "🧹" },
   { q: "Wie oft frühstückst du?",             verb: "frühstücke", tail: [],                          frV: "prends",   frR: "le petit-déjeuner",    icon: "🥐" },
   { q: "Wie oft trinkst du Tee?",             verb: "trinke",     tail: ["Tee"],                     frV: "bois",     frR: "du thé",               icon: "🍵" },
   { q: "Wie oft bist du müde?",               verb: "bin",        tail: ["müde"],                    frV: "suis",     frR: "fatigué",              icon: "😴" },
@@ -103,6 +105,9 @@ function satzRound() {
     starter: "Ich",
     pool: shuffle([...tail, trap]),
     target: ["Ich", ...tail].join(" "),
+    accept: a.movable
+      ? [["Ich", a.verb, ...a.tail.slice(0, a.movable), adv, ...a.tail.slice(a.movable)].join(" ")]
+      : [],
     wrongHint: () => `Das Adverb steht direkt nach dem Verb: Ich ${a.verb} ${adv} …`,
   };
 }
