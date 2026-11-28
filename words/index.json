@@ -22,5 +22,7 @@
   { "id": "meine-meinung", "name": "Meine Meinung sagen", "file": "meine-meinung.tsv", "year": "5e" },
   { "id": "debatte-sport", "name": "Debatte: für oder gegen Sport", "file": "debatte-sport.tsv", "year": "5e" },
   { "id": "widersprechen", "name": "Widersprechen", "file": "widersprechen.tsv", "year": "5e" },
-  { "id": "koerper", "name": "Der Körper", "file": "koerper.tsv", "year": "5e" }
+  { "id": "koerper", "name": "Der Körper", "file": "koerper.tsv", "year": "5e" },
+  { "id": "gefuehle", "name": "Wie fühlst du dich?", "file": "gefuehle.tsv", "year": "5e" },
+  { "id": "fruehstueck", "name": "Das Frühstück", "file": "fruehstueck.tsv", "year": "5e" }
 ]

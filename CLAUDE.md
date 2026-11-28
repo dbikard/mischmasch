@@ -55,6 +55,10 @@ MischMasch is a German-French vocabulary flashcard PWA deployed on GitHub Pages.
 No core UI changes are needed — the Übungen hub card, nav highlighting, and
 routing all derive from the registry.
 
+Module components receive `words` and `categories` as props (see
+`modules/buchstabensalat.js`); the year helpers (`wordsInYear`, `YearTabs`,
+…) are on `window.MischMasch`. A module without `year` shows in every year.
+
 ### Joining Auto-Mode (optional)
 
 Add an `sr` object to the `register(...)` call to opt a module into the

@@ -893,7 +893,7 @@ function VocabTrainer() {
             <button className="back-btn" onClick={() => setView("modules")}>
               {"←"} Übungen
             </button>
-            <ActiveModuleComponent />
+            <ActiveModuleComponent words={words} categories={categories} />
           </div>
         )}
       </div>
@@ -2357,6 +2357,9 @@ Object.assign(window.MischMasch, {
   useModuleStats, ModuleHeader, ModuleStatsFooter, ClockFace,
   germanTime, formatDigital, shuffle, pickWithDistractors,
   capFirst, SUBJECTS, FR_PRON, recordSRItem,
+  // vocabulary helpers for modules that work on the word list (they get
+  // `words` and `categories` as props)
+  wordCats, wordsInYear, categoryYears, loadYear, saveYear, YearTabs, yearLabel,
 });
 // Module <script> tags run (and register) after this script during Babel's
 // run phase. Defer the mount by one macrotask so the registry is complete
@@ -2372,6 +2375,9 @@ setTimeout(() => {
   <script type="text/babel" src="./modules/modalverben.js"></script>
   <script type="text/babel" src="./modules/meinung.js"></script>
   <script type="text/babel" src="./modules/koerper.js"></script>
+  <script type="text/babel" src="./modules/gefuehle.js"></script>
+  <script type="text/babel" src="./modules/buchstabensalat.js"></script>
+  <script type="text/babel" src="./modules/passtnicht.js"></script>
 
   <script>
     if ('serviceWorker' in navigator) {

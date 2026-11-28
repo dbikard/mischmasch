@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mischmasch-v49';
+const CACHE_NAME = 'mischmasch-v50';
 const ASSETS = [
   './',
   './index.html',
@@ -30,12 +30,17 @@ const ASSETS = [
   './words/debatte-sport.tsv',
   './words/widersprechen.tsv',
   './words/koerper.tsv',
+  './words/gefuehle.tsv',
+  './words/fruehstueck.tsv',
   './modules/time.js',
   './modules/tagesablauf.js',
   './modules/akkusativ.js',
   './modules/modalverben.js',
   './modules/meinung.js',
   './modules/koerper.js',
+  './modules/gefuehle.js',
+  './modules/buchstabensalat.js',
+  './modules/passtnicht.js',
 ];
 
 self.addEventListener('install', (event) => {
