@@ -24,5 +24,6 @@
   { "id": "widersprechen", "name": "Widersprechen", "file": "widersprechen.tsv", "year": "5e" },
   { "id": "koerper", "name": "Der Körper", "file": "koerper.tsv", "year": "5e" },
   { "id": "gefuehle", "name": "Wie fühlst du dich?", "file": "gefuehle.tsv", "year": "5e" },
-  { "id": "fruehstueck", "name": "Das Frühstück", "file": "fruehstueck.tsv", "year": "5e" }
+  { "id": "fruehstueck", "name": "Das Frühstück", "file": "fruehstueck.tsv", "year": "5e" },
+  { "id": "wieoft", "name": "Wie oft?", "file": "wieoft.tsv", "year": "5e" }
 ]

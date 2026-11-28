@@ -2360,6 +2360,8 @@ Object.assign(window.MischMasch, {
   // vocabulary helpers for modules that work on the word list (they get
   // `words` and `categories` as props)
   wordCats, wordsInYear, categoryYears, loadYear, saveYear, YearTabs, yearLabel,
+  // round presenters, for modules that reuse the Auto-Modus round specs
+  ChoiceRound, TokensRound,
 });
 // Module <script> tags run (and register) after this script during Babel's
 // run phase. Defer the mount by one macrotask so the registry is complete
@@ -2378,6 +2380,7 @@ setTimeout(() => {
   <script type="text/babel" src="./modules/gefuehle.js"></script>
   <script type="text/babel" src="./modules/buchstabensalat.js"></script>
   <script type="text/babel" src="./modules/passtnicht.js"></script>
+  <script type="text/babel" src="./modules/wieoft.js"></script>
 
   <script>
     if ('serviceWorker' in navigator) {
